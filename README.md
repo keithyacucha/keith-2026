@@ -2,8 +2,8 @@
 
 Campaign website for Keith Yacucha, Langford City Council (BC municipal election, October 17, 2026).
 
-- GitHub Pages: https://keithyacucha.github.io/keith-2026/
-- Domain: https://www.keithyacucha.ca
+- Live: https://keithyacucha.ca/
+- GitHub Pages project URL (redirects once the custom domain is set): https://keithyacucha.github.io/keith-2026/
 
 ## The site
 
@@ -45,13 +45,9 @@ The forms have no backend: they need a submission endpoint (and a payment provid
 
 `.github/workflows/pages.yml` publishes `site/` to GitHub Pages on every push to `main` that changes it, or on demand from the Actions tab. GitHub Pages must be enabled once under Settings → Pages → Source: GitHub Actions.
 
-While the site is served from `emcniece.github.io/keith-2026/`, the workflow runs `tools/set-base-path.py` to prefix the site's root-relative links with `/keith-2026`. To move to the real domain:
+While the site is served from `keithyacucha.github.io/keith-2026/`, the workflow runs `tools/set-base-path.py` to prefix the site's root-relative links with `/keith-2026`. When `site/CNAME` is present, it publishes with root-relative URLs unchanged for the custom domain.
 
-1. Add `site/CNAME` containing `www.keithyacucha.ca`.
-2. Set the custom domain under Settings → Pages.
-3. Point the domain's DNS at GitHub Pages.
-
-The workflow then publishes `site/` unchanged.
+`site/CNAME` must stay in the published artifact or GitHub may clear the custom domain on the next deploy. Set the custom domain under Settings → Pages (requires repo admin) and point DNS at GitHub Pages.
 
 ## Other folders
 
